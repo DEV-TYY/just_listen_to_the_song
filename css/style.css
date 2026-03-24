@@ -1,0 +1,98 @@
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #000;
+    overflow-y: hidden;
+}
+
+.section {
+    box-shadow: rgba(136, 165, 191, 0.48) 6px 2px 16px,
+                rgba(255, 255, 255, 0.8) -6px -2px 16px;
+                    /* Glass look */
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: relative;
+    width: 700px;
+    height: 700px;
+    overflow: hidden;
+    border: 4px solid;
+}
+
+
+.section img,
+.section video {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    top: 0;
+    left: 0;
+    object-fit: cover;
+    position: absolute;
+    border-radius: 5px;
+}
+
+/* Snow container */
+.snow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Snowflakes */
+.snow span {
+    position: absolute;
+    top: -10px;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    animation: snowFall linear infinite;
+}
+
+/* Random positions & speed */
+.snow span:nth-child(1) { left: 10%; animation-duration: 5s; }
+.snow span:nth-child(2) { left: 20%; animation-duration: 7s; }
+.snow span:nth-child(3) { left: 30%; animation-duration: 6s; }
+.snow span:nth-child(4) { left: 40%; animation-duration: 8s; }
+.snow span:nth-child(5) { left: 50%; animation-duration: 5s; }
+.snow span:nth-child(6) { left: 60%; animation-duration: 7s; }
+.snow span:nth-child(7) { left: 70%; animation-duration: 6s; }
+.snow span:nth-child(8) { left: 80%; animation-duration: 8s; }
+.snow span:nth-child(9) { left: 90%; animation-duration: 5s; }
+.snow span:nth-child(10){ left: 95%; animation-duration: 6s; }
+
+/* Animation */
+@keyframes snowFall {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+
+#playBtn {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    padding: 10px 20px;
+    font-size: 16px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+#playBtn:hover {
+    background: rgba(0,0,0,0.8);
+    transition: all 0.3s ease-in-out;
+}

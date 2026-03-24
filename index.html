@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>នៅទីនោះបេះដូងអូននឿយទេ?</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+    <body>
+        <section class="section">
+            <video id="music" src="./videos/video.mp4" autoplay loop playsinline></video>
+            <img src="./images/girl.jpg" alt="">
+
+            <!-- Play Music Button -->
+            <button id="playBtn">▶ Play Music</button>
+
+            <!-- Audio -->
+            <audio id="music" src="./music/song.mp3"></audio>
+
+            <!-- Snow -->
+            <div class="snow">
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+        </section>
+
+        <script>
+            const btn = document.getElementById("playBtn");
+            const music = document.getElementById("music");
+            btn.addEventListener("click", () => {
+                if (music.paused) {
+                    music.play();
+                    btn.innerText = "⏸ Pause Music";
+                } else {
+                    music.pause();
+                    btn.innerText = "▶ Play Music";
+                }
+            });
+        </script>
+    </body>
+</html>
+
